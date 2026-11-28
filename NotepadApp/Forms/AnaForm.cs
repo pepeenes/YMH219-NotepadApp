@@ -46,7 +46,8 @@ public partial class AnaForm : Form
         lstNotlar.ItemHeight = (int)Math.Ceiling(Font.Height * 2.8);
 
         mnuOtomatikKaydet.Checked = _yonetici.OtomatikKaydet;
-        lblDosyaYolu.Text = _yonetici.DosyaYolu;
+        lblDosyaYolu.Text = JsonNotKaydedici.KisaYol(_yonetici.DosyaYolu);
+        lblDosyaYolu.ToolTipText = $"{_yonetici.DosyaYolu}\n(Klasörü açmak için tıklayın)";
     }
 
     #region Form olayları
@@ -826,7 +827,7 @@ public partial class AnaForm : Form
             "Not Defteri\n\n" +
             "YMH 219 Nesne Tabanlı Programlama — Ek Uygulama Ödevi\n" +
             "Dosya işlemleri (System.IO) ve JSON serileştirme (System.Text.Json) örneği.\n\n" +
-            $"Kayıt dosyası:\n{_yonetici.DosyaYolu}",
+            $"Kayıt dosyası:\n{JsonNotKaydedici.KisaYol(_yonetici.DosyaYolu)}",
             "Hakkında", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 

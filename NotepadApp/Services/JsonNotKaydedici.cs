@@ -37,12 +37,23 @@ public class JsonNotKaydedici : INotKaydedici
     }
 
     /// <summary>
-    /// Varsayılan konum: %AppData%\YMH219-NotepadApp\notlar.json
+    /// Varsayılan konum: %AppData%\NotDefterim\notlar.json
     /// </summary>
     public static string VarsayilanDosyaYolu()
     {
         string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        return Path.Combine(appData, "YMH219-NotepadApp", "notlar.json");
+        return Path.Combine(appData, "NotDefterim", "notlar.json");
+    }
+
+    /// <summary>
+    /// Yolu ekranda göstermek için kısaltır: kullanıcı klasörü yerine %AppData% yazar.
+    /// </summary>
+    public static string KisaYol(string yol)
+    {
+        string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+        return !string.IsNullOrEmpty(appData) && yol.StartsWith(appData, StringComparison.OrdinalIgnoreCase)
+            ? "%AppData%" + yol[appData.Length..]
+            : yol;
     }
 
     public void Kaydet(IEnumerable<Not> notlar)
