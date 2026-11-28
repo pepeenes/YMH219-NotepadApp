@@ -116,7 +116,8 @@ public class Not
         sb.AppendLine($"Oluşturma      : {OlusturmaTarihi:dd.MM.yyyy HH:mm}");
         sb.AppendLine($"Son düzenleme  : {DuzenlemeTarihi:dd.MM.yyyy HH:mm}");
         sb.AppendLine();
-        sb.Append(Icerik);
+        // RichTextBox satır sonu olarak sadece \n kullanır; Windows biçimine (\r\n) çevir
+        sb.Append(Icerik.ReplaceLineEndings(Environment.NewLine));
         return sb.ToString();
     }
 
